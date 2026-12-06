@@ -1,0 +1,330 @@
+/* JuGu Studio — sitio editorial
+   Revista a doble página sobre blanco apagado, franjas negras para proyectos
+   y la voz tipográfica de las láminas: IBM Plex Mono ligera para leer,
+   Inter Tight para nombrar. Acomodo de imágenes con escalas muy distintas
+   (grande junto a miniatura, tiras verticales, tríptico) y mucho blanco. */
+
+:root {
+  --paper: #F2F2F0;            /* blanco ligeramente apagado, neutro (sin tinte cálido) */
+  --ink: #111111;              /* negro de las láminas */
+  --stone: #85858A;            /* rótulos, folios, pies */
+  --rule: rgba(17, 17, 17, 0.85);
+  --rule-soft: rgba(17, 17, 17, 0.14);
+  --gap: clamp(16px, 2vw, 32px);
+}
+
+body {
+  background: var(--paper);
+  color: var(--ink);
+  font-family: var(--mono);
+  font-weight: 300;
+  font-size: 1rem;
+  line-height: 1.6;
+}
+.mono { font-weight: 300; font-size: clamp(0.75rem, 0.7rem + 0.2vw, 0.875rem); line-height: 1.5; letter-spacing: 0.1em; }
+
+/* ---------- Cabecera ---------- */
+.masthead {
+  display: flex; justify-content: space-between; gap: 24px;
+  margin: 0 var(--gutter);
+  padding: 22px 0 14px;
+  border-bottom: 1px solid var(--rule);
+}
+.masthead a { text-decoration: none; }
+.masthead a:first-child { font-weight: 400; }
+.mast-mid { color: var(--stone); }
+
+/* ---------- Títulos y textos ---------- */
+.title {
+  margin: 0; font-family: var(--sans); font-weight: 700;
+  font-size: clamp(1.575rem, 1.05rem + 2.1vw, 2.8rem); /* 30% menor que antes */
+  line-height: 0.95; letter-spacing: -0.045em;
+}
+.kicker { margin: 0 0 20px; color: var(--stone); }
+.body { margin: 0; max-width: 40ch; }
+.body-justify {
+  max-width: 62ch; margin-bottom: 32px;
+  font-size: clamp(1rem, 0.9rem + 0.4vw, 1.1875rem);
+  text-align: justify; hyphens: auto;
+}
+figure { margin: 0; }
+figcaption { margin-top: 10px; color: var(--stone); }
+
+/* ---------- Índice ---------- */
+.toc { padding: clamp(96px, 14vw, 180px) var(--gutter); }
+.toc-label { margin: 0 0 18px; font-weight: 300; }
+.toc ol { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--rule); }
+.toc a {
+  display: flex; justify-content: space-between; align-items: baseline; gap: 24px;
+  padding: clamp(14px, 1.6vw, 22px) 0;
+  border-bottom: 1px solid var(--rule-soft);
+  text-decoration: none;
+}
+.toc-name {
+  font-family: var(--sans); font-weight: 700;
+  font-size: clamp(1.125rem, 0.5rem + 2.5vw, 3.25rem);
+  line-height: 0.95; letter-spacing: -0.045em;
+  transition: transform 400ms var(--ease-out);
+}
+@media (hover: hover) and (pointer: fine) {
+  .toc a:hover .toc-name { transform: translateX(14px); }
+}
+
+/* ---------- Pliego (doble página) ---------- */
+.spread {
+  position: relative;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  grid-template-rows: 1fr auto;
+  min-height: 100svh;
+  padding: 0 var(--gutter) 22px;
+  border-top: 1px solid var(--rule);
+}
+/* la filosofía abre la revista: ocupa la primera pantalla bajo la cabecera */
+.spread-first { min-height: calc(100svh - 62px); border-top: 0; }
+.page { margin: 0; padding: clamp(40px, 6vw, 96px) clamp(16px, 3vw, 56px); min-width: 0; }
+.page-l { padding-left: 0; }
+.page-r { padding-right: 0; }
+.page-bottom { align-self: end; }
+/* el lomo: filete vertical al centro del pliego */
+.spread-ruled::before {
+  content: ""; position: absolute; top: 0; bottom: 56px; left: 50%;
+  width: 1px; background: var(--rule-soft);
+}
+.folios {
+  grid-column: 1 / -1;
+  display: flex; justify-content: space-between; gap: 16px;
+  border-top: 1px solid var(--rule-soft);
+  padding-top: 12px;
+  color: var(--stone);
+}
+
+.pairs { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--rule); }
+.pairs li { display: flex; justify-content: space-between; align-items: baseline; gap: 24px; padding: 12px 0; border-bottom: 1px solid var(--rule-soft); color: var(--stone); }
+.pairs .it { font-size: clamp(1rem, 0.8rem + 0.64vw, 1.4rem); line-height: 1.1; color: var(--ink); }
+
+/* ---------- Filosofía: firma con la silla a la izquierda ---------- */
+.signature { display: grid; place-items: center; }
+.sig-chair { width: 60px; fill: var(--ink); }
+/* un solo texto editorial, algo mayor que el cuerpo normal */
+.filo-text { font-size: clamp(1.0625rem, 0.9rem + 0.6vw, 1.375rem); line-height: 1.55; max-width: 58ch; }
+
+/* ---------- Ficha técnica ---------- */
+.ficha { margin: auto 0 0; display: grid; grid-template-columns: auto 1fr; border-top: 1px solid var(--rule); }
+.ficha dt, .ficha dd { margin: 0; padding: 9px 0 8px; border-bottom: 1px solid var(--rule-soft); }
+.ficha dt { color: var(--stone); padding-right: 24px; }
+
+/* ---------- Tríptico: tres fotos verticales a lo ancho, bajo un filete ---------- */
+.triptych {
+  padding: clamp(72px, 9vw, 140px) var(--gutter) 22px;
+  border-top: 1px solid var(--rule);
+}
+.triptych-head {
+  display: flex; justify-content: space-between; gap: 24px;
+  padding-bottom: 12px; margin-bottom: clamp(16px, 2vw, 28px);
+  border-bottom: 1px solid var(--rule);
+  color: var(--stone);
+}
+.triptych-row { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px; }
+.triptych-row figure { width: 80%; justify-self: center; } /* 20% menor, desde su centro */
+.triptych-row img { width: 100%; aspect-ratio: 2 / 3; object-fit: cover; }
+.triptych .folios { margin-top: clamp(40px, 5vw, 72px); }
+
+/* ---------- Grande + miniatura + texto bajo ---------- */
+.plate-wide { align-self: start; padding-right: clamp(8px, 1.5vw, 24px); }
+.plate-wide img { width: 100%; }
+.text-low {
+  display: flex; flex-direction: column; justify-content: flex-end; gap: clamp(24px, 3vw, 40px);
+  max-width: 460px;
+}
+.page-r.text-low { justify-self: end; }
+.thumb { width: min(100%, 300px); }
+.thumb img { width: 100%; }
+.thumb-lg { width: min(100%, 400px); }
+
+/* Imagen a sangre por la derecha, centrada en la página */
+.bleed-r { align-self: center; padding: 0; margin-right: calc(var(--gutter) * -1); }
+.bleed-r img { width: 100%; }
+
+/* ---------- Apertura de proyecto ---------- */
+.opener { display: flex; flex-direction: column; }
+.opener-cols {
+  display: grid; grid-template-columns: 1fr 1fr; gap: var(--gap);
+  margin: clamp(32px, 4vw, 56px) 0; align-items: end;
+}
+.inset { max-width: 260px; justify-self: end; }
+.inset img { aspect-ratio: 4 / 5; width: 100%; object-fit: cover; }
+
+/* Imagen a sangre: toca el borde izquierdo y se queda mientras el texto avanza */
+.bleed-l {
+  padding: 0; margin-left: calc(var(--gutter) * -1); overflow: hidden;
+  position: sticky; top: 0; height: 100svh; align-self: start;
+}
+.bleed-l img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 70%; }
+
+/* ---------- Bar Cabinet: vertical enmarcada en blanco + horizontal a sangre arriba ---------- */
+.framed { display: grid; place-items: center; }
+.framed img { width: min(66%, 440px); }
+.bc-right { padding-top: 0; display: flex; flex-direction: column; gap: clamp(32px, 4vw, 56px); }
+.bleed-tr { margin-right: calc(var(--gutter) * -1); }
+.bleed-tr img { width: 100%; }
+.bc-text { max-width: 420px; }
+.bc-text .body { margin: 22px 0 clamp(24px, 3vw, 36px); }
+
+/* ---------- Bar Cabinet, detalles: diagonal de revista ----------
+   izquierda: foto arriba y texto abajo; derecha: datos arriba y foto abajo */
+.bc-details .page { display: flex; flex-direction: column; justify-content: space-between; gap: clamp(40px, 6vw, 96px); }
+.det-shot { position: relative; width: min(58%, 380px); }
+.det-shot img { width: 100%; }
+.det-shot figcaption { position: absolute; left: calc(100% + 10px); bottom: 0; margin: 0; }
+.det-r .det-shot { align-self: center; }
+.det-note { font-size: 0.875rem; max-width: 34ch; }
+.det-r .det-note { align-self: flex-end; }
+
+/* ---------- Franja de proyecto (negra) ----------
+   Un render y su ficha. Para sumar proyectos se duplica la sección.
+   Los renders sobre negro puro se funden con el #111 gracias a "lighten". */
+.strip {
+  --rule: rgba(242, 242, 240, 0.6);
+  --rule-soft: rgba(242, 242, 240, 0.14);
+  position: relative; isolation: isolate;
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  column-gap: var(--gap);
+  grid-template-rows: 1fr auto;
+  align-items: center;
+  min-height: 86svh;
+  padding: clamp(64px, 8vw, 120px) var(--gutter) 22px;
+  background: var(--ink); color: var(--paper);
+}
+/* grano claro propio del negro */
+.strip::after {
+  content: ""; position: absolute; inset: 0; pointer-events: none; z-index: 1;
+  background-image: var(--noise); background-size: 240px 240px;
+  filter: invert(1); mix-blend-mode: screen; opacity: 0.35;
+}
+.strip .kicker, .strip .folios, .strip .ficha dt { color: #8F8F8C; }
+.strip .body { color: #CFCFCC; margin: 22px 0 clamp(28px, 3vw, 40px); }
+.strip-text { grid-column: 1 / span 4; }
+.strip-shot { grid-column: 5 / -1; margin: 0 calc(var(--gutter) * -0.5) 0 0; mix-blend-mode: lighten; }
+.strip-shot img { width: 100%; }
+.strip .folios { margin-top: clamp(40px, 5vw, 72px); }
+.strip + .strip { border-top: 1px solid rgba(242, 242, 240, 0.12); }
+
+/* ---------- Servicios y contacto: pie editorial ---------- */
+.colophon {
+  display: flex; flex-direction: column;
+  padding: clamp(80px, 10vw, 140px) var(--gutter) 22px;
+}
+/* rótulos del pie: versalitas en negrita, como en la referencia */
+.colo-h {
+  margin: 0 0 14px;
+  font-family: var(--sans); font-weight: 700;
+  font-size: 0.75rem; line-height: 1.2; letter-spacing: 0.12em; text-transform: uppercase;
+}
+.colo-top {
+  display: flex; justify-content: space-between; align-items: center; gap: 24px;
+  padding-bottom: 18px; border-bottom: 1px solid var(--rule);
+}
+.colo-top .colo-h { margin: 0; }
+.btn-line {
+  font-family: var(--sans); font-weight: 700; font-size: 0.75rem;
+  letter-spacing: 0.12em; text-transform: uppercase; text-decoration: none;
+  padding: 12px 22px; border: 1px solid var(--ink);
+  transition: background-color 200ms var(--ease-out), color 200ms var(--ease-out);
+}
+@media (hover: hover) and (pointer: fine) {
+  .btn-line:hover { background: var(--ink); color: var(--paper); }
+}
+.btn-line:active { transform: scale(0.97); }
+
+.services { list-style: none; margin: 0; padding: 0; }
+.services li {
+  display: flex; justify-content: space-between; align-items: baseline; gap: 24px;
+  padding: clamp(14px, 1.8vw, 26px) 0;
+  border-bottom: 1px solid var(--rule-soft);
+}
+.services-name {
+  font-family: var(--sans); font-weight: 700;
+  font-size: clamp(1.125rem, 0.5rem + 2.5vw, 3.25rem);
+  line-height: 0.95; letter-spacing: -0.04em;
+}
+.services .mono { color: var(--stone); text-align: right; }
+
+.colo-cols {
+  display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--gap);
+  padding: clamp(48px, 6vw, 88px) 0 0;
+}
+.colo-big {
+  font-family: var(--sans); font-weight: 700;
+  font-size: clamp(1.25rem, 0.9rem + 1vw, 1.75rem);
+  line-height: 1.1; letter-spacing: -0.03em; text-decoration: none;
+  background: linear-gradient(currentColor, currentColor) 0 100% / 0 2px no-repeat;
+  padding-bottom: 3px;
+  transition: background-size 300ms var(--ease-out);
+}
+.colo-mail { overflow-wrap: anywhere; }
+@media (hover: hover) and (pointer: fine) {
+  .colo-big:hover { background-size: 100% 2px; }
+}
+.colo-links { list-style: none; margin: 0; padding: 0; }
+.colo-links li { padding: 2px 0; }
+.colo-links a { text-decoration: none; color: var(--stone); transition: color 200ms; }
+.colo-links a:hover { color: var(--ink); }
+
+.end-chair { width: 44px; fill: var(--ink); align-self: center; margin: clamp(88px, 10vw, 140px) 0 32px; }
+
+/* Botón flotante de WhatsApp */
+.wa-float {
+  position: fixed; right: clamp(16px, 2.5vw, 32px); bottom: clamp(16px, 2.5vw, 32px); z-index: 50;
+  width: 56px; height: 56px; border-radius: 50%;
+  display: grid; place-items: center;
+  background: var(--ink); color: var(--paper);
+  box-shadow: 0 6px 20px rgba(17, 17, 17, 0.18);
+  transition: transform 200ms var(--ease-out);
+}
+.wa-float svg { width: 26px; height: 26px; }
+.wa-float path { fill: none; stroke: currentColor; stroke-width: 1.4; stroke-linejoin: round; }
+.wa-float path.fill { fill: currentColor; stroke: none; }
+.wa-float:active { transform: scale(0.94); }
+@media (hover: hover) and (pointer: fine) {
+  .wa-float:hover { transform: scale(1.06); }
+}
+
+/* ---------- Responsive: el pliego se vuelve página sencilla ---------- */
+@media (max-width: 900px) {
+  .mast-mid { display: none; }
+  .spread { grid-template-columns: 1fr; min-height: 0; }
+  .spread-ruled::before { display: none; }
+  .page, .page-l, .page-r { padding: 48px 0 0; }
+  .page-r { padding-bottom: 48px; }
+  .bleed-l { margin-right: calc(var(--gutter) * -1); position: static; height: auto; }
+  .bleed-l img { aspect-ratio: 4 / 5; height: auto; }
+  .bleed-r { margin-left: calc(var(--gutter) * -1); padding-bottom: 48px; }
+  .inset { justify-self: start; }
+  .plate-wide { margin: 0 calc(var(--gutter) * -1); padding: 0; }
+  .plate-wide figcaption { padding: 0 var(--gutter); }
+  .page-r.text-low { justify-self: start; }
+  .signature { place-items: start; }
+  .sig-chair { width: 48px; }
+  .framed img { width: 72%; }
+  .bc-right { padding-top: 0; }
+  .bleed-tr { margin-left: calc(var(--gutter) * -1); }
+  .triptych-row { margin: 0 calc(var(--gutter) * -1); gap: 3px; }
+  .det-shot { width: 72%; }
+  .det-r { padding-bottom: 48px; }
+  .det-r .det-note { align-self: flex-start; }
+  .strip { min-height: 0; }
+  .strip-text { grid-column: 1 / -1; grid-row: 2; padding-top: 32px; }
+  .strip-shot { grid-column: 1 / -1; grid-row: 1; margin: 0 calc(var(--gutter) * -1); }
+  .colo-cols { grid-template-columns: 1fr 1fr; row-gap: 40px; }
+}
+@media (max-width: 640px) {
+  .opener-cols { grid-template-columns: 1fr; }
+  .pairs li { flex-direction: column; gap: 2px; }
+  .body-justify { text-align: left; }
+  .services li { flex-direction: column; gap: 6px; }
+  .services .mono { text-align: left; }
+  .colo-cols { grid-template-columns: 1fr; }
+  .wa-float { width: 50px; height: 50px; }
+}
