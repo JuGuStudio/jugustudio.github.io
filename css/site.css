@@ -13,6 +13,8 @@
   --gap: clamp(16px, 2vw, 32px);
 }
 
+[hidden] { display: none !important; }
+
 body {
   background: var(--paper);
   color: var(--ink);
